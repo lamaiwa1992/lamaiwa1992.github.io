@@ -1,86 +1,15 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chọn Món - BOMILKTEA</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-    <div class="container">
-        <h1>Chọn Món</h1>
-
-        <!-- Hamburger Menu -->
-        <div class="hamburger-menu" onclick="toggleMenu()">&#9776; DANH MỤC</div>
-
-        <!-- Tab chọn loại món -->
-        <div class="tabs">
-            <button class="tablink" onclick="openCategory(event, 'hot')">Hot Chào Hè</button>
-            <button class="tablink" onclick="openCategory(event, 'new')">New</button>
-            <button class="tablink" onclick="openCategory(event, 'milktea')">Trà Sữa</button>
-            <button class="tablink" onclick="openCategory(event, 'tea')">Trà</button>
-            <button class="tablink" onclick="openCategory(event, 'coffee')">Cà Phê</button>
-            <button class="tablink" onclick="openCategory(event, 'iced')">Đá Xay</button>
-            <button class="tablink" onclick="openCategory(event, 'freshMilk')">Sữa Tươi</button>
-            <button class="tablink" onclick="openCategory(event, 'yogurt')">Sữa Chua</button>
-            <button class="tablink" onclick="openCategory(event, 'smoothie')">Sinh Tố</button>
-            <button class="tablink" onclick="openCategory(event, 'topping')">Topping</button>
-            <button class="tablink" onclick="openCategory(event, 'snacks')">Đồ Ăn Vặt</button>
-        </div>
-
-        <!-- Nội dung từng tab -->
-        <div id="hot" class="tabcontent">
-            <div id="menu-hot"></div>
-        </div>
-        <div id="new" class="tabcontent">
-            <div id="menu-new"></div>
-        </div>
-        <div id="milktea" class="tabcontent">
-            <div id="menu-milktea"></div>
-        </div>
-        <div id="tea" class="tabcontent">
-            <div id="menu-tea"></div>
-        </div>
-        <div id="coffee" class="tabcontent">
-            <div id="menu-coffee"></div>
-        </div>
-        <div id="iced" class="tabcontent">
-            <div id="menu-iced"></div>
-        </div>
-        <div id="freshMilk" class="tabcontent">
-            <div id="menu-freshMilk"></div>
-        </div>
-        <div id="yogurt" class="tabcontent">
-            <div id="menu-yogurt"></div>
-        </div>
-        <div id="smoothie" class="tabcontent">
-            <div id="menu-smoothie"></div>
-        </div>
-        <div id="topping" class="tabcontent">
-            <div id="menu-topping"></div>
-        </div>
-        <div id="snacks" class="tabcontent">
-            <div id="menu-snacks"></div>
-        </div>
-
-        <!-- Thêm phần tử để hiển thị thông tin đơn hàng -->
-        <div id="orderDetails" style="display: none;">
-            <h3>Thông tin đơn hàng</h3>
-            <div id="orderSummary"></div>
-        </div>
-        <!-- Nút xác nhận đơn hàng -->
-        <button onclick="goToOrder()">Xác nhận đơn hàng</button>
-        <!-- Nút xóa tất cả lựa chọn -->
-        <button onclick="resetSelections()">Xóa tất cả lựa chọn</button>
-
-
-    </div>
-    <script>
-        window.addEventListener('DOMContentLoaded', function () {
-            alert('Chào bạn!Hiện tại chức năng order món vẫn đang trong thời gian chỉnh sửa.xin vui lòng gọi số điện thoại 0342.42.3258 để đặt món.Xin cảm ơn!!!');
-        });
-    </script>
-    
-    <script src="js/Menu.js"></script>
-</body>
-</html>
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gọi món – Bơ Milk Tea</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Be+Vietnam+Pro:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>body{display:grid;min-height:100vh;place-items:center;text-align:center;padding:24px}.box{max-width:460px}.box img{width:150px;margin:0 auto 12px}.box .btn{margin:6px}</style>
+</head><body>
+<div class="box">
+  <img src="../assets/img/logo.png" alt="Bơ Milk Tea">
+  <h1 style="font-size:2rem">Gọi món online sắp có</h1>
+  <p class="lead" style="margin-inline:auto">Hiện quán chưa nhận đơn trên web. Bạn xem thực đơn rồi gọi hoặc nhắn Zalo, quán sẽ giao tận nơi.</p>
+  <p><a class="btn" href="../index.html#thuc-don">Xem thực đơn</a><a class="btn leaf" href="https://zalo.me/0342423258">Nhắn Zalo</a><a class="btn alt" href="tel:0342423258">Gọi 03-4242-3258</a></p>
+</div></body></html>

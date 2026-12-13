@@ -1,0 +1,32 @@
+HƯỚNG DẪN CẬP NHẬT TRANG WEB BƠ MILK TEA
+=========================================
+
+1) ĐƯA LÊN GITHUB
+- Giải nén file zip này. Chép TẤT CẢ file/thư mục bên trong vào thư mục repo lamaiwa1992.github.io
+  trên máy (ghi đè khi được hỏi). KHÔNG xóa/sửa file CNAME.
+- Mở GitHub Desktop -> viết mô tả ngắn -> Commit -> Push. Đợi 1-2 phút rồi mở bomilktea.com
+  (nếu chưa đổi, bấm Ctrl+F5).
+
+2) SAU KHI ĐÃ KIỂM TRA TRANG MỚI CHẠY ỔN, CÓ THỂ XÓA CÁC FILE CŨ KHÔNG DÙNG NỮA
+(Chỉ xóa sau khi thấy trang mới chạy tốt. Nếu lỡ xóa nhầm vẫn lấy lại được từ lịch sử GitHub.)
+  Thư mục:  .vs   css   js   fonts   MainIMG   product   videos
+            order/css   order/js   order/images
+  File:     A.png   abo.ico   news-detail.html   .gitattributes (không bắt buộc)
+PHẢI GIỮ:  CNAME   google1d086787d42cdfce.html   favicon.ico   index.html
+            assets/   order/chonmon.html   order/datmon.html   order/thankyou.html
+(Lưu ý: video nền cũ videos/videonen.mp4 trang mới không dùng. Nếu muốn giữ video thì đừng xóa thư mục videos.)
+
+3) SỬA NỘI DUNG SAU NÀY
+- Giá / tên món / thêm món / ẩn món hết hàng: sửa file  assets/data/menu.js
+  (ảnh món mới: bỏ vào assets/img/menu/ rồi ghi tên file trong menu.js; món chưa có ảnh để img: "")
+- Giờ mở cửa: mở index.html, tìm chữ  "Giờ mở cửa"  và sửa dòng đó.
+- Số điện thoại, Zalo, email, địa chỉ: sửa trong index.html (tìm 0342423258).
+- Thay ảnh: giữ nguyên tên file, ghi đè ảnh trong assets/img/ (nên nén ảnh dưới 300 KB).
+- Bật gọi món online sau này: sửa assets/data/settings.js (có chú thích sẵn).
+
+4) CÒN THIẾU / CẦN BẠN BỔ SUNG
+- Giờ mở cửa.
+- Link Facebook của quán (trang quán, không phải trang cá nhân) - chưa gắn vào trang.
+- Điều kiện FREE SHIP (hiện trang chỉ ghi "Ship tận nơi").
+- Ảnh nhà bóng mini (hiện chưa có ảnh riêng).
+- Ảnh/video hero riêng nếu muốn.
