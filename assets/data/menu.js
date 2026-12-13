@@ -1,9 +1,9 @@
 /* ===== THỰC ĐƠN BƠ MILK TEA =====
-   Sửa giá / tên món / thêm món tại ĐÂY (file này). Lưu lại là web tự cập nhật.
+   Sửa giá / tên món / thêm món bằng trang quản lý: bomilktea.com/admin.html
+   (hoặc sửa tay file này).
    - price: giá bằng đồng (20000 = 20.000đ)
-   - img: đường dẫn ảnh. Thêm ảnh mới vào thư mục assets/img/menu/ rồi ghi tên ở đây.
-   - Muốn ẩn tạm 1 món (hết hàng): thêm  off: true  vào món đó.
-   - Món chưa có ảnh: để img: "" (web sẽ tự dùng logo thay thế).
+   - img: đường dẫn ảnh. Món chưa có ảnh để img: "" (web tự dùng logo).
+   - off: true = ẩn món (hết hàng).
 */
 window.MENU = [
   { key: "hot", name: "Hot chào hè", items: [
@@ -16,7 +16,7 @@ window.MENU = [
     { id: 7, name: "Trà đào cam dứa", price: 25000, img: "assets/img/menu/hot-hot7.jpg" },
   ]},
   { key: "new", name: "Món mới", items: [
-    { id: 8, name: "Matcha latte", price: 20000, img: "assets/img/menu/new-n1.jpg" },
+    { id: 8, name: "Matcha latte", price: 25000, img: "assets/img/menu/new-n1.jpg" },
     { id: 9, name: "Matcha latte xoài", price: 25000, img: "assets/img/menu/new-n2.jpg" },
     { id: 10, name: "Matcha latte dâu", price: 25000, img: "assets/img/menu/new-n3.jpg" },
     { id: 11, name: "Matcha latte đào", price: 25000, img: "assets/img/menu/new-n4.jpg" },
