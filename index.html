@@ -190,6 +190,33 @@
   <a class="go" href="#thuc-don">Thực đơn</a>
 </nav>
 
+<button class="cartbar" id="cartBar" type="button" hidden><span class="cb-n" id="cbN">0</span><span>Xem giỏ hàng</span><b id="cbT">0đ</b></button>
+
+<dialog class="cart" id="cart" aria-labelledby="cartTitle">
+  <form id="cartForm" method="dialog" novalidate>
+    <div class="cart-h"><h2 id="cartTitle">Giỏ hàng của bạn</h2><button class="x" type="button" id="cartClose" aria-label="Đóng">×</button></div>
+    <div id="cartLines"></div>
+    <p class="cart-sum">Tạm tính <b id="cartTotal">0đ</b></p>
+    <p class="cart-note" id="shipNote"></p>
+    <fieldset class="how"><legend>Hình thức nhận</legend>
+      <label><input type="radio" name="how" value="ship" checked> Giao tận nơi</label>
+      <label><input type="radio" name="how" value="pickup"> Tự đến lấy</label>
+    </fieldset>
+    <label class="f">Tên của bạn<input id="fName" autocomplete="name" maxlength="40" required></label>
+    <label class="f">Số điện thoại<input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="15" required></label>
+    <label class="f" id="fAddrBox">Địa chỉ nhận hàng<input id="fAddr" autocomplete="street-address" maxlength="120"></label>
+    <label class="f">Ghi chú (ít đá, ít đường…)<input id="fNote" maxlength="120"></label>
+    <p class="msg" id="cartMsg" role="alert" hidden></p>
+    <button class="btn leaf big" type="submit" id="cartSend">Gửi đơn qua Zalo</button>
+    <p class="cart-note">Bấm nút trên, đơn sẽ được sao chép và Zalo của quán mở ra. Bạn chỉ cần <b>dán</b> vào khung chat rồi bấm gửi. Quán sẽ nhắn xác nhận.</p>
+    <div id="fallback" hidden>
+      <p class="cart-note">Nếu Zalo không mở, sao chép đơn dưới đây và gửi tới Zalo 03-4242-3258:</p>
+      <textarea id="orderText" readonly rows="8"></textarea>
+    </div>
+    <button class="btn alt sm" type="button" id="cartClear">Xoá giỏ hàng</button>
+  </form>
+</dialog>
+
 <dialog class="lb" id="lb" aria-label="Xem ảnh lớn"><button class="x" aria-label="Đóng">×</button><img id="lbImg" alt=""></dialog>
 
 <script src="assets/data/settings.js"></script>
