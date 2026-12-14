@@ -170,6 +170,7 @@ dialog.cart::backdrop{background:rgba(20,26,14,.7)}
 dialog.lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh;overflow:visible}
 dialog.lb::backdrop{background:rgba(20,26,14,.88)}
 dialog.lb img{max-width:96vw;max-height:88vh;border-radius:14px;margin:auto}
+.lbopen{display:block;text-align:center;color:#fff;margin-top:10px;font-weight:600}
 .lb .x{position:absolute;top:-6px;right:-6px;width:44px;height:44px;border-radius:50%;border:0;background:var(--cream);font-size:1.4rem;cursor:pointer}
 
 @media (max-width:900px){

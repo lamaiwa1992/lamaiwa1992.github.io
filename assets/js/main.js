@@ -142,7 +142,7 @@
   var lb=$('#lb'), lbImg=$('#lbImg');
   document.addEventListener('click',function(e){
     var z=e.target.closest('[data-zoom]');
-    if(z && lb.showModal){lbImg.src=z.dataset.zoom;lbImg.alt=z.dataset.alt||'';lb.showModal();return}
+    if(z && lb.showModal){lbImg.src=z.dataset.zoom;$('#lbOpen').href=z.dataset.zoom;lbImg.alt=z.dataset.alt||'';lb.showModal();return}
     if(e.target===lb||e.target.closest('.x')&&lb.open)lb.close();
   });
 })();
