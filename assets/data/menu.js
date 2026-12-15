@@ -9,18 +9,18 @@
 */
 window.MENU = [
   { key: "matcha", name: "Matcha latte", sizes: ["M", "L"], items: [
-    { id: 1, name: "Matcha latte", price: 25000, price2: 30000, img: "assets/img/menu/cat-matcha.jpg" },
-    { id: 2, name: "Socola latte", price: 25000, price2: 30000, img: "assets/img/menu/cat-matcha.jpg" },
-    { id: 3, name: "Matcha latte ổi hồng", price: 30000, price2: 35000, img: "assets/img/menu/cat-matcha.jpg" },
-    { id: 4, name: "Matcha latte xoài", price: 30000, price2: 35000, img: "assets/img/menu/cat-matcha.jpg" },
-    { id: 5, name: "Matcha latte dâu", price: 30000, price2: 35000, img: "assets/img/menu/cat-matcha.jpg" },
-    { id: 6, name: "Matcha latte đào", price: 30000, price2: 35000, img: "assets/img/menu/cat-matcha.jpg" },
-    { id: 7, name: "Matcha latte việt quất", price: 30000, price2: 35000, img: "assets/img/menu/cat-matcha.jpg" },
-    { id: 8, name: "Matcha sữa dừa", price: 30000, price2: 35000, img: "assets/img/menu/cat-matcha.jpg" },
+    { id: 1, name: "Matcha latte", price: 25000, price2: 30000, img: "assets/img/menu/Matcha-latte.png" },
+    { id: 2, name: "Socola latte", price: 25000, price2: 30000, img: "assets/img/menu/Matcha-Socola-latte.png" },
+    { id: 3, name: "Matcha latte ổi hồng", price: 30000, price2: 35000, img: "assets/img/menu/Matcha-latte-oihong.png" },
+    { id: 4, name: "Matcha latte xoài", price: 30000, price2: 35000, img: "assets/img/menu/Matcha-latte-xoai.png" },
+    { id: 5, name: "Matcha latte dâu", price: 30000, price2: 35000, img: "assets/img/menu/Matcha-latte-dau.png" },
+    { id: 6, name: "Matcha latte đào", price: 30000, price2: 35000, img: "assets/img/menu/Matcha-latte-dao.png" },
+    { id: 7, name: "Matcha latte việt quất", price: 30000, price2: 35000, img: "assets/img/menu/Matcha-latte-sim.png" },
+    { id: 8, name: "Matcha sữa dừa", price: 30000, price2: 35000, img: "assets/img/menu/Matcha-suadua.png" },
   ]},
   { key: "traicay", name: "Trà trái cây", sizes: ["M", "L"], items: [
-    { id: 9, name: "Trà trái cây nhiệt đới", price: 25000, price2: 30000, img: "assets/img/menu/cat-traicay.jpg" },
-    { id: 10, name: "Trà đào cam sả", price: 25000, price2: 30000, img: "assets/img/menu/cat-traicay.jpg" },
+    { id: 9, name: "Trà trái cây nhiệt đới", price: 25000, price2: 30000, img: "assets/img/menu/Tra-traicaynhietdoi.png" },
+    { id: 10, name: "Trà đào cam sả", price: 25000, price2: 30000, img: "assets/img/menu/Tra-daocamsa.png" },
     { id: 11, name: "Trà đào cam dâu", price: 25000, price2: 30000, img: "assets/img/menu/cat-traicay.jpg" },
     { id: 12, name: "Trà đào cam dứa", price: 25000, price2: 30000, img: "assets/img/menu/cat-traicay.jpg" },
     { id: 13, name: "Trà đào ổi hồng", price: 25000, price2: 30000, img: "assets/img/menu/cat-traicay.jpg" },
