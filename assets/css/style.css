@@ -73,7 +73,15 @@ section{padding:clamp(56px,9vw,104px) 0}
 .item .ph.empty img{width:55%;height:auto;opacity:.55}
 .item .info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
 .item h3{font:600 1.02rem/1.3 var(--f-body);color:var(--ink);letter-spacing:0}
-.price{margin-top:auto;font:800 1.15rem var(--f-head);color:var(--pit)}
+.price{font:800 1.15rem var(--f-head);color:var(--pit)}
+.var{display:grid;gap:6px;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
+.var:first-of-type{margin-top:auto}
+.vl{display:flex;align-items:baseline;gap:8px}
+.vl b{display:inline-grid;place-items:center;min-width:26px;height:24px;border-radius:12px;background:var(--flesh);color:var(--skin);font-size:.85rem;padding:0 6px}
+.price small{font:500 .78rem var(--f-body);color:var(--muted)}
+.tabs{flex-wrap:wrap;overflow:visible}
+@media (max-width:700px){.tabs{flex-wrap:nowrap;overflow-x:auto}}
+@media (min-width:701px){.tabs{position:static;border-bottom:0}}
 .act{margin-top:6px;display:none}
 .order-on .act{display:block}
 .act .add{width:100%;justify-content:center}

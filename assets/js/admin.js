@@ -66,8 +66,8 @@
     new Function('window', code)(w);
     if (!Array.isArray(w.MENU)) throw new Error('File menu.js không đúng dạng.');
     return w.MENU.map(function (c) {
-      return { key: String(c.key), name: String(c.name), items: (c.items || []).map(function (it) {
-        return { id: +it.id, name: String(it.name), price: +it.price, img: it.img || '', off: !!it.off };
+      return { key: String(c.key), name: String(c.name), sizes: c.sizes || null, items: (c.items || []).map(function (it) {
+        return { id: +it.id, name: String(it.name), price: +it.price, price2: it.price2 ? +it.price2 : 0, unit: it.unit || '', img: it.img || '', off: !!it.off };
       }) };
     });
   }
@@ -75,9 +75,9 @@
     var out = '/* ===== THỰC ĐƠN BƠ MILK TEA =====\n   Sửa giá / tên món / thêm món bằng trang quản lý: bomilktea.com/admin.html\n   (hoặc sửa tay file này).\n   - price: giá bằng đồng (20000 = 20.000đ)\n   - img: đường dẫn ảnh. Món chưa có ảnh để img: "" (web tự dùng logo).\n   - off: true = ẩn món (hết hàng).\n*/\nwindow.MENU = [\n';
     cats.forEach(function (c) {
       if (!c.items.length) return;
-      out += '  { key: ' + JSON.stringify(c.key) + ', name: ' + JSON.stringify(c.name) + ', items: [\n';
+      out += '  { key: ' + JSON.stringify(c.key) + ', name: ' + JSON.stringify(c.name) + (c.sizes ? ', sizes: ' + JSON.stringify(c.sizes) : '') + ', items: [\n';
       c.items.forEach(function (it) {
-        out += '    { id: ' + it.id + ', name: ' + JSON.stringify(it.name) + ', price: ' + it.price + ', img: ' + JSON.stringify(it.img || '') + (it.off ? ', off: true' : '') + ' },\n';
+        out += '    { id: ' + it.id + ', name: ' + JSON.stringify(it.name) + ', price: ' + it.price + (it.price2 ? ', price2: ' + it.price2 : '') + (it.unit ? ', unit: ' + JSON.stringify(it.unit) : '') + ', img: ' + JSON.stringify(it.img || '') + (it.off ? ', off: true' : '') + ' },\n';
       });
       out += '  ]},\n';
     });
@@ -160,7 +160,8 @@
       cat = cats.filter(function (c) { return c.name.toLowerCase() === cn.toLowerCase(); })[0];
       if (!cat) { cat = { key: 'c' + Date.now().toString(36), name: cn, items: [] }; cats.push(cat); }
     } else cat = cats.filter(function (c) { return c.key === $('#aCat').value; })[0];
-    var it = { id: nextId(), name: name, price: price, img: '', off: false };
+    var p2 = Math.round(Number($('#aPrice2').value)) || 0;
+    var it = { id: nextId(), name: name, price: price, price2: p2 > 0 ? p2 : 0, unit: '', img: '', off: false };
     cat.items.push(it);
     var f = $('#aImg').files[0];
     var done = function () { $('#addForm').reset(); render(); fillCats(); markDirty(true); };
@@ -193,7 +194,10 @@
       if (it._old) removed.push(it._old); else if (it.img && it.img.indexOf(IMG_DIR) === 0) removed.push(it.img);
       c.items.splice(c.items.indexOf(it), 1); render(); markDirty(true);
     } }, 'Xoá');
-    r.append(thumb, picker, h('div', { class: 'nm' }, name), h('div', { class: 'pr' }, price), h('div', { class: 'acts' }, hide, del));
+    var price2 = h('input', { type: 'number', value: it.price2 ? String(it.price2) : '', inputmode: 'numeric', min: 0, step: 1000, placeholder: 'Giá cỡ lớn', 'aria-label': 'Giá cỡ lớn (để trống nếu món chỉ có một giá)', oninput: function () { var p = Math.round(Number(this.value)); it.price2 = p > 0 ? p : 0; markDirty(true); } });
+    var sz = c.sizes || ['M', 'L'];
+    price.placeholder = 'Giá cỡ ' + sz[0]; price2.placeholder = 'Giá cỡ ' + sz[1];
+    r.append(thumb, picker, h('div', { class: 'nm' }, name), h('div', { class: 'pr' }, price, price2), h('div', { class: 'acts' }, hide, del));
     return r;
   }
 

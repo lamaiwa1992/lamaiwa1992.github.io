@@ -7,12 +7,18 @@
   function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 
   /* ---- tra cứu món ---- */
+  /* mỗi món có 1 hoặc 2 "phiên bản" (cỡ nhỏ / cỡ lớn); khoá giỏ hàng = id hoặc id-cỡ */
   var byId = {};
-  MENU.forEach(function(c){c.items.forEach(function(it){byId[it.id]=it})});
+  function variants(it,c){
+    var sz = c.sizes && c.sizes.length===2 ? c.sizes : ['M','L'];
+    if(it.price2) return [{k:it.id+'-'+sz[0],label:sz[0],price:it.price,it:it},{k:it.id+'-'+sz[1],label:sz[1],price:it.price2,it:it}];
+    return [{k:String(it.id),label:'',price:it.price,it:it}];
+  }
+  MENU.forEach(function(c){c.items.forEach(function(it){variants(it,c).forEach(function(v){byId[v.k]=v})})});
 
   /* ---- giỏ hàng: { id: số lượng }, nhớ lại khi tải lại trang ---- */
   var cart = {};
-  try { var saved = JSON.parse(lsGet('bo-cart') || '{}'); Object.keys(saved).forEach(function(k){ if(byId[k] && !byId[k].off && saved[k]>0) cart[k]=Math.min(99,saved[k]|0) }) } catch(e){}
+  try { var saved = JSON.parse(lsGet('bo-cart') || '{}'); Object.keys(saved).forEach(function(k){ if(byId[k] && !byId[k].it.off && saved[k]>0) cart[k]=Math.min(99,saved[k]|0) }) } catch(e){}
   function persist(){ lsSet('bo-cart', JSON.stringify(cart)) }
   function count(){ return Object.keys(cart).reduce(function(a,k){return a+cart[k]},0) }
   function total(){ return Object.keys(cart).reduce(function(a,k){return a+cart[k]*byId[k].price},0) }
@@ -30,6 +36,7 @@
 
   /* ---- thực đơn ---- */
   var tabs=$('#tabs'), grid=$('#grid'), q=$('#q'), cur=0;
+  function priceTxt(it){return fmt(it.price)+(it.unit||'')}
   function actHtml(id){
     var n = cart[id]||0;
     return n ? '<div class="step"><button type="button" data-d="-1" aria-label="Bớt 1">−</button><b>'+n+'</b><button type="button" data-d="1" aria-label="Thêm 1">+</button></div>'
@@ -38,21 +45,24 @@
   function renderAct(id){
     var el = grid.querySelector('.act[data-id="'+id+'"]'); if(el) el.innerHTML = actHtml(id);
   }
-  function card(it){
+  function vrow(v){
+    return '<div class="var"><div class="vl">'+(v.label?'<b>'+esc(v.label)+'</b> ':'')+'<span class="price">'+fmt(v.price)+(v.it.unit?'<small>'+esc(v.it.unit)+'</small>':'')+'</span></div><div class="act" data-id="'+v.k+'">'+actHtml(v.k)+'</div></div>';
+  }
+  function card(it,c){
     var img = it.img ? '<img src="'+it.img+'" alt="'+esc(it.name)+'" loading="lazy" width="420" height="420">' :
                        '<img src="assets/img/logo.png" alt="" loading="lazy">';
     return '<article class="item"><div class="ph'+(it.img?'':' empty')+'">'+img+'</div><div class="info"><h3>'+esc(it.name)+'</h3>'+
-      '<div class="price">'+fmt(it.price)+'</div><div class="act" data-id="'+it.id+'">'+actHtml(it.id)+'</div></div></article>';
+      variants(it,c).map(vrow).join('')+'</div></article>';
   }
   function show(){
     var term=(q.value||'').trim().toLowerCase(), html='', n=0;
     if(term){
       MENU.forEach(function(c){c.items.forEach(function(it){
-        if(!it.off && it.name.toLowerCase().indexOf(term)>-1){html+=card(it);n++}
+        if(!it.off && it.name.toLowerCase().indexOf(term)>-1){html+=card(it,c);n++}
       })});
       tabs.querySelectorAll('.tab').forEach(function(t){t.setAttribute('aria-selected','false')});
     } else {
-      MENU[cur].items.forEach(function(it){if(!it.off){html+=card(it);n++}});
+      MENU[cur].items.forEach(function(it){if(!it.off){html+=card(it,MENU[cur]);n++}});
       tabs.querySelectorAll('.tab').forEach(function(t,i){t.setAttribute('aria-selected',i===cur)});
     }
     grid.innerHTML = n ? html : '<p class="none">Không tìm thấy món “'+esc(q.value)+'”. Thử gõ từ khác nhé.</p>';
@@ -81,9 +91,9 @@
     var ids=Object.keys(cart);
     if(!ids.length){ lines.innerHTML='<p class="empty-cart">Giỏ hàng đang trống. Chọn món trong thực đơn nhé.</p>'; }
     else lines.innerHTML = ids.map(function(id){
-      var it=byId[id];
-      return '<div class="ln" data-id="'+id+'"><span class="nm">'+esc(it.name)+'</span><span class="pr">'+fmt(it.price*cart[id])+'</span>'+
-        '<div class="step"><button type="button" data-d="-1" aria-label="Bớt 1 '+esc(it.name)+'">−</button><b>'+cart[id]+'</b><button type="button" data-d="1" aria-label="Thêm 1 '+esc(it.name)+'">+</button></div></div>';
+      var v=byId[id], nm=v.it.name+(v.label?' (cỡ '+v.label+')':'');
+      return '<div class="ln" data-id="'+id+'"><span class="nm">'+esc(nm)+'</span><span class="pr">'+fmt(v.price*cart[id])+'</span>'+
+        '<div class="step"><button type="button" data-d="-1" aria-label="Bớt 1 '+esc(nm)+'">−</button><b>'+cart[id]+'</b><button type="button" data-d="1" aria-label="Thêm 1 '+esc(nm)+'">+</button></div></div>';
     }).join('');
     $('#cartTotal').textContent=fmt(total());
     $('#cartSend').disabled = !ids.length;
@@ -110,7 +120,7 @@
       'Hình thức: '+(how()==='ship'?'Giao tận nơi':'Tự đến lấy')];
     if(how()==='ship') L.push('Địa chỉ: '+$('#fAddr').value.trim());
     L.push('---');
-    Object.keys(cart).forEach(function(id){var it=byId[id];L.push(cart[id]+' x '+it.name+' - '+fmt(it.price*cart[id]))});
+    Object.keys(cart).forEach(function(id){var v=byId[id];L.push(cart[id]+' x '+v.it.name+(v.label?' (cỡ '+v.label+')':'')+' - '+fmt(v.price*cart[id]))});
     L.push('---','Tạm tính: '+fmt(total())+(how()==='ship'?' (chưa gồm phí ship)':''));
     var n=$('#fNote').value.trim(); if(n) L.push('Ghi chú: '+n);
     return L.join('\n');
