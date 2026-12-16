@@ -88,6 +88,7 @@
       </div>
     </div>
     <div class="tabs" id="tabs" role="tablist" aria-label="Nhóm món"></div>
+    <p class="msg" id="closedNote" hidden></p>
     <div class="grid" id="grid" aria-live="polite"></div>
     <p class="note">Giá có thể thay đổi, vui lòng hỏi lại quán khi đặt. Cà phê có cỡ S và M.</p>
   </div>
@@ -165,7 +166,7 @@
         <div><dt>Zalo</dt><dd><a href="https://zalo.me/0342423258" target="_blank" rel="noopener">Nhắn Zalo cho quán</a></dd></div>
         <div><dt>Email</dt><dd><a href="mailto:bomilktea2022@gmail.com">bomilktea2022@gmail.com</a></dd></div>
         <!-- SỬA GIỜ MỞ CỬA Ở DÒNG DƯỚI (ví dụ: 7:00 – 22:00 hằng ngày) -->
-        <div><dt>Giờ mở cửa</dt><dd>Gọi hoặc nhắn Zalo để biết giờ mở cửa</dd></div>
+        <div><dt>Giờ mở cửa</dt><dd>10:00 - 21:00</dd></div>
       </dl>
       <p style="margin-top:22px"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=21.021088,106.241700" target="_blank" rel="noopener">Chỉ đường bằng Google Maps</a></p>
     </div>
@@ -196,6 +197,7 @@
 <dialog class="cart" id="cart" aria-labelledby="cartTitle">
   <form id="cartForm" method="dialog" novalidate>
     <div class="cart-h"><h2 id="cartTitle">Giỏ hàng của bạn</h2><button class="x" type="button" id="cartClose" aria-label="Đóng">×</button></div>
+    <p class="msg" id="cartClosed" hidden></p>
     <div id="cartLines"></div>
     <p class="cart-sum">Tạm tính <b id="cartTotal">0đ</b></p>
     <p class="cart-note" id="shipNote"></p>
@@ -209,9 +211,10 @@
     <label class="f">Ghi chú (ít đá, ít đường…)<input id="fNote" maxlength="120"></label>
     <p class="msg" id="cartMsg" role="alert" hidden></p>
     <button class="btn leaf big" type="submit" id="cartSend">Gửi đơn qua Zalo</button>
-    <p class="cart-note">Bấm nút trên, đơn sẽ được sao chép và Zalo của quán mở ra. Bạn chỉ cần <b>dán</b> vào khung chat rồi bấm gửi. Quán sẽ nhắn xác nhận.</p>
+    <p class="cart-note">Bấm nút trên, đơn sẽ được tự sao chép và Zalo của quán mở ra. Bạn chỉ cần <b>dán</b> vào khung chat rồi bấm gửi. Quán sẽ nhắn xác nhận.</p>
     <div id="fallback" hidden>
-      <p class="cart-note">Nếu Zalo không mở, sao chép đơn dưới đây và gửi tới Zalo 03-4242-3258:</p>
+      <p class="cart-note">Nếu Zalo không mở hoặc đơn chưa được sao chép, dùng hai nút dưới đây:</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><button class="btn sm" type="button" id="copyBtn">Sao chép đơn</button><a class="btn alt sm" id="openZalo" href="https://zalo.me/0342423258" target="_blank" rel="noopener">Mở Zalo</a></div>
       <textarea id="orderText" readonly rows="8"></textarea>
     </div>
     <button class="btn alt sm" type="button" id="cartClear">Xoá giỏ hàng</button>

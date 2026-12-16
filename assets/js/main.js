@@ -79,6 +79,25 @@
     });
   }
 
+  /* ---- giờ nhận đơn (theo giờ Việt Nam, không phụ thuộc đồng hồ máy khách) ---- */
+  var HRS = ORDER.hours || {open:'10:00', close:'21:00', tz:'Asia/Ho_Chi_Minh'};
+  function mins(s){var a=String(s).split(':');return (+a[0])*60+(+a[1]||0)}
+  function isOpen(){
+    try{
+      var parts=new Intl.DateTimeFormat('en-GB',{timeZone:HRS.tz||'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()), h=0, m=0;
+      parts.forEach(function(x){if(x.type==='hour')h=(+x.value)%24;if(x.type==='minute')m=+x.value});
+      var now=h*60+m; return now>=mins(HRS.open) && now<mins(HRS.close);
+    }catch(e){return true}
+  }
+  var closedMsg='Quán nhận đơn từ '+HRS.open+' đến '+HRS.close+'. Hiện đã ngoài giờ nhận đơn, bạn có thể xem thực đơn và quay lại sau nhé.';
+  function renderHours(){
+    var closed=ordering && !isOpen(), n=$('#closedNote');
+    if(n){n.hidden=!closed;n.textContent=closedMsg}
+    var s=$('#cartSend'); if(s){s.textContent=closed?'Ngoài giờ nhận đơn ('+HRS.open+' - '+HRS.close+')':'Gửi đơn qua Zalo';s.disabled=closed||!count()}
+    var cn=$('#cartClosed'); if(cn){cn.hidden=!closed;cn.textContent=closedMsg}
+  }
+  setInterval(renderHours,60000);
+
   /* ---- thanh giỏ hàng + hộp giỏ hàng ---- */
   var bar=$('#cartBar'), cartDlg=$('#cart'), lines=$('#cartLines');
   function renderBar(){
@@ -96,7 +115,7 @@
         '<div class="step"><button type="button" data-d="-1" aria-label="Bớt 1 '+esc(nm)+'">−</button><b>'+cart[id]+'</b><button type="button" data-d="1" aria-label="Thêm 1 '+esc(nm)+'">+</button></div></div>';
     }).join('');
     $('#cartTotal').textContent=fmt(total());
-    $('#cartSend').disabled = !ids.length;
+    renderHours();
   }
   $('#shipNote').textContent = ORDER.shipNote || '';
   bar.addEventListener('click',function(){renderCart();cartDlg.showModal()});
@@ -128,20 +147,39 @@
   function bad(m,ok){var e=$('#cartMsg');e.textContent=m;e.className='msg'+(ok?' ok':'');e.hidden=false}
   $('#cartForm').addEventListener('submit',function(e){
     e.preventDefault(); $('#cartMsg').hidden=true;
+    if(!isOpen()){renderHours();return bad(closedMsg)}
     if(!count()) return bad('Giỏ hàng đang trống.');
     if(!$('#fName').value.trim()) return bad('Nhập tên của bạn.');
     var ph=$('#fPhone').value.replace(/[\s.\-]/g,'');
     if(!/^(\+?84|0)\d{9,10}$/.test(ph)) return bad('Số điện thoại chưa đúng. Ví dụ 0342423258.');
     if(how()==='ship' && $('#fAddr').value.trim().length<5) return bad('Nhập địa chỉ nhận hàng.');
     lsSet('bo-name',$('#fName').value.trim()); lsSet('bo-phone',ph); lsSet('bo-addr',$('#fAddr').value.trim());
-    var text=buildText(); $('#orderText').value=text; $('#fallback').hidden=false;
-    var cp = (navigator.clipboard && navigator.clipboard.writeText) ? navigator.clipboard.writeText(text).then(function(){return true},function(){return false}) : Promise.resolve(false);
-    // mở Zalo ngay trong lúc bấm nút để điện thoại không chặn cửa sổ mới
-    window.open('https://zalo.me/'+(ORDER.zalo||'0342423258'),'_blank','noopener');
-    cp.then(function(ok){ bad(ok ? 'Đã sao chép đơn. Zalo đang mở: hãy dán vào khung chat rồi bấm gửi.' : 'Chưa sao chép tự động được. Hãy chọn và sao chép đơn bên dưới, rồi dán vào Zalo.', ok) });
+    var text=buildText(), zalo='https://zalo.me/'+(ORDER.zalo||'0342423258');
+    $('#fallback').hidden=false; $('#openZalo').href=zalo;
+    var okMsg='Đã sao chép đơn. Zalo đang mở: hãy dán vào khung chat rồi bấm gửi.';
+    // 1) sao chép ngay lập tức (đồng bộ) trước khi mở Zalo, vì khi Zalo mở ra trình duyệt mất quyền sao chép
+    if(copySync(text)){ bad(okMsg,true); window.open(zalo,'_blank','noopener'); return; }
+    // 2) thử cách khác; nếu được thì mở Zalo, nếu không thì hướng dẫn sao chép tay
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){bad(okMsg,true);window.open(zalo,'_blank','noopener')},function(){bad(manualMsg)});
+    } else bad(manualMsg);
+  });
+  var manualMsg='Máy chưa tự sao chép được. Bấm nút "Sao chép đơn" bên dưới (hoặc chạm giữ vào khung đơn, chọn Sao chép), rồi bấm "Mở Zalo" và dán vào chat.';
+  function copySync(text){
+    var ta=$('#orderText'), ok=false;
+    ta.value=text; ta.removeAttribute('readonly');
+    try{ ta.focus(); ta.select(); ta.setSelectionRange(0,text.length); ok=document.execCommand('copy') }catch(e){ ok=false }
+    ta.setAttribute('readonly','');
+    return ok;
+  }
+  $('#copyBtn').addEventListener('click',function(){
+    var text=$('#orderText').value;
+    if(copySync(text)) return bad('Đã sao chép đơn. Bấm "Mở Zalo" rồi dán vào chat.',true);
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function(){bad('Đã sao chép đơn. Bấm "Mở Zalo" rồi dán vào chat.',true)},function(){bad(manualMsg)});
+    else bad(manualMsg);
   });
 
-  renderBar();
+  renderBar(); renderHours();
 
   /* ---- menu mobile ---- */
   var nav=$('#nav'), bg=$('#burger');
