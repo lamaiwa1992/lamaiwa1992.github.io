@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>App gọi món bằng mã QR cho quán – Bơ Milk Tea</title>
+<meta name="description" content="Tải app gọi món bằng mã QR cho quán cà phê, trà sữa. Khách quét mã ở bàn, quán nhận đơn ngay. Chạy offline qua wifi của quán.">
+<link rel="icon" href="favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Be+Vietnam+Pro:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+.pg{padding:28px 0 56px}.pg h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;margin:8px 0 12px}.pg h2{font-size:1.5rem;margin:34px 0 10px}
+.cols{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.card{background:#fff;border:1px solid #e3e6c8;border-radius:16px;padding:16px 18px}
+.card b{display:block;margin-bottom:4px}.shots{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.shots img{width:100%;height:auto;border-radius:14px;border:1px solid #e3e6c8}
+.pg ul{padding-left:20px}.pg li{margin:5px 0}.dl{margin:18px 0;display:flex;flex-wrap:wrap;gap:10px}.note{font-size:.92rem;color:#566245}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="assets/img/logo.png" alt="" width="54" height="42"><span>Bơ Milk Tea</span></a>
+<div class="cta"><a class="btn alt" href="index.html">Về trang quán</a></div></div></header>
+<main class="wrap pg">
+  <p class="note">Dành cho chủ quán cà phê, trà sữa, quán ăn nhỏ</p>
+  <h1>App gọi món bằng mã QR</h1>
+  <p class="lead">Khách quét mã ở bàn, chọn món và gửi đơn. Đơn hiện ngay trên máy tính hoặc tablet của quán. Chạy qua wifi của quán, không cần internet.</p>
+  <div class="dl">
+    <a class="btn leaf big" style="width:auto" href="downloads/Bo-Milk-Tea-App-Goi-Mon.zip" download>Tải app (file zip, rất nhẹ)</a>
+    <a class="btn alt" href="https://zalo.me/0342423258" target="_blank" rel="noopener">Hỏi qua Zalo</a>
+  </div>
+  <img src="assets/img/app/cover.jpg" alt="Màn hình app gọi món: đơn trên máy quán và giỏ hàng trên điện thoại khách" width="1000" height="563" style="width:100%;height:auto;border-radius:16px;border:1px solid #e3e6c8">
+
+  <h2>App làm được gì</h2>
+  <div class="cols">
+    <div class="card"><b>Khách tự gọi món</b>Quét mã QR ở bàn, không cần tải app. Chọn món có ảnh, chọn size M/L, ghi chú ít đá ít ngọt.</div>
+    <div class="card"><b>Quán nhận đơn ngay</b>Đơn mới có chuông báo. Theo dõi từng bước: Mới, Đang pha, Chờ thanh toán, Đã thanh toán.</div>
+    <div class="card"><b>Xem doanh thu</b>Theo ngày, tuần, tháng. Biết món bán chạy. Tải file Excel khi cần.</div>
+    <div class="card"><b>Tự sửa thực đơn</b>Thêm món, sửa giá, đổi ảnh, báo hết món. Nhập cả thực đơn từ Excel.</div>
+    <div class="card"><b>Tên quán và logo riêng</b>Đổi tên quán, tải logo của bạn lên. Hiện ở mọi màn hình.</div>
+    <div class="card"><b>Chủ quán và nhân viên</b>Mỗi người một mã PIN. Nhân viên không vào được phần cài đặt.</div>
+  </div>
+
+  <h2>Hình ảnh</h2>
+  <div class="shots">
+    <img src="assets/img/app/khach.jpg" alt="Khách quét QR chọn món" loading="lazy" width="1000" height="1000">
+    <img src="assets/img/app/don.jpg" alt="Màn hình quán nhận đơn" loading="lazy" width="1000" height="1000">
+    <img src="assets/img/app/doanhthu.jpg" alt="Báo cáo doanh thu" loading="lazy" width="1000" height="1000">
+    <img src="assets/img/app/nhanvien.jpg" alt="Quản lý nhân viên" loading="lazy" width="1000" height="1000">
+  </div>
+  <p class="note">Số liệu trong ảnh là dữ liệu mẫu.</p>
+
+  <h2>Cần gì để cài đặt</h2>
+  <ul>
+    <li>1 máy tính Windows hoặc Mac ở quán, bật trong giờ mở cửa</li>
+    <li>Phần mềm Node.js bản LTS (miễn phí, tải tại nodejs.org)</li>
+    <li>Wifi của quán. Máy tính và điện thoại khách dùng chung wifi này</li>
+    <li>Máy tính, tablet hoặc điện thoại làm màn hình quán</li>
+    <li>Máy in để in mã QR dán lên bàn (không bắt buộc)</li>
+  </ul>
+  <h2>Cài trong 4 bước</h2>
+  <ol>
+    <li>Cài Node.js</li>
+    <li>Giải nén file zip, chép file <b>server.js</b> vào một thư mục</li>
+    <li>Mở cửa sổ lệnh trong thư mục đó, gõ <b>node server.js</b></li>
+    <li>Mở địa chỉ hiện ra (thêm <b>/quan</b>), nhập PIN, đặt tên quán, tải logo, nhập thực đơn rồi in mã QR</li>
+  </ol>
+  <p class="note">Trong file zip có hướng dẫn chi tiết từng bước và hướng dẫn nhập thực đơn từ Excel. Khách chỉ gọi món được khi đang dùng wifi của quán.</p>
+  <div class="dl"><a class="btn leaf big" style="width:auto" href="downloads/Bo-Milk-Tea-App-Goi-Mon.zip" download>Tải app (file zip, rất nhẹ)</a></div>
+</main>
+<footer><div class="wrap"><img src="assets/img/logo.png" alt="Bơ Milk Tea"><div>© Bơ Milk Tea · Lương Tài, Bắc Ninh</div><div><a href="tel:0342423258">03-4242-3258</a></div></div></footer>
+</body></html>
